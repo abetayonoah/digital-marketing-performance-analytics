@@ -428,6 +428,15 @@ The original dataset is not redistributed in this repository.
 Access to the repository is currently restricted while portfolio preparation is underway.
 
 
+## Academic Report
+
+The complete academic capstone report provides detailed documentation of the research methodology, statistical analysis, predictive models, business recommendations, and budget reallocation scenarios.
+
+[View Full Capstone Report (PDF)](Capstone-Final-Report.pdf)
+
+Student identification numbers have been removed for privacy. The original academic findings have been preserved.
+
+
 ## Acknowledgments
 
 University of Niagara Falls Canada
