@@ -207,6 +207,91 @@ The saved notebook contains regression results that differ from those presented 
 
 These differences are undergoing reconciliation. Reported academic results and saved notebook outputs should therefore be treated as separate recorded results until the analysis has been independently rerun and validated.
 
+
+## Analytical Visualizations
+
+The following visualizations are original outputs from the capstone project's Jupyter Notebook.
+
+### 1. Conversion Rate by Advertising Platform
+
+Comparison of conversion efficiency across six digital advertising platforms.
+
+![Conversion Rate by Platform](visualizations/conversion-rate-by-platform.png)
+
+### 2. Return on Ad Spend by Country
+
+Exploratory comparison of advertising returns across geographic markets.
+
+![ROAS by Country](visualizations/roas-by-country.png)
+
+### 3. Customer Acquisition Cost by Funnel Stage
+
+Evaluation of acquisition cost differences across awareness, consideration, and conversion stages.
+
+![CPA by Funnel Stage](visualizations/cpa-by-funnel-stage.png)
+
+### 4. Seasonal Marketing Performance
+
+Analysis of ROAS distributions across seasonal periods to support marketing planning.
+
+![ROAS by Season](visualizations/roas-distribution-by-season.png)
+
+## Machine Learning and Predictive Analytics
+
+### 5. Revenue Classification Performance
+
+Confusion matrix evaluating the classification of positive-revenue and zero-revenue campaigns.
+
+![Classification Confusion Matrix](visualizations/revenue-classification-confusion-matrix.png)
+
+### 6. Regression Model Performance
+
+<details>
+<summary>View Linear Regression results</summary>
+
+![Linear Regression](visualizations/linear-regression-actual-vs-predicted.png)
+
+</details>
+
+<details>
+<summary>View Random Forest results</summary>
+
+![Random Forest](visualizations/random-forest-actual-vs-predicted.png)
+
+</details>
+
+<details>
+<summary>View XGBoost results</summary>
+
+![XGBoost](visualizations/xgboost-actual-vs-predicted.png)
+
+</details>
+
+### 7. Machine Learning Model Comparison
+
+Comparison of regression model performance based on saved notebook outputs.
+
+![Model Comparison](visualizations/model-comparison-table.png)
+
+**Note:** Saved notebook results differ from the submitted academic report. Independent reproducibility validation and reconciliation are pending.
+
+## Explainable Artificial Intelligence (SHAP)
+
+### 8. SHAP Feature Importance
+
+Identification of influential features contributing to predicted ROAS.
+
+![SHAP Feature Importance](visualizations/shap-feature-importance.png)
+
+### 9. SHAP Summary Plot
+
+Visualization of feature contributions and their relationship with model predictions.
+
+![SHAP Summary](visualizations/shap-summary.png)
+
+SHAP values explain model predictions and should not be interpreted as evidence of causal relationships.
+
+
 ## Business Recommendations
 
 - Evaluate advertising platforms using multiple performance indicators rather than conversion rate alone.
