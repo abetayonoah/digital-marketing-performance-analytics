@@ -1,0 +1,11 @@
+pandas>=2.0
+numpy
+scipy
+statsmodels
+matplotlib
+seaborn>=0.13
+scikit-learn
+xgboost
+shap
+openpyxl
+jupyter
