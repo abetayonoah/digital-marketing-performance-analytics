@@ -376,6 +376,16 @@ Activate on Windows:
 ```bash
 .venv\Scripts\activate
 ```
+### macOS System Dependency
+
+XGBoost may require the OpenMP runtime on macOS.
+
+If you encounter an error related to `libomp.dylib`,
+install OpenMP using Homebrew:
+
+    brew install libomp
+
+Restart the notebook kernel after installation.
 
 ### 3. Install Dependencies
 
