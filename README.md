@@ -1,4 +1,3 @@
-
 # Digital Marketing Performance Analytics
 
 ### How Effective Is Your Marketing Plan?
@@ -135,7 +134,7 @@ Additional techniques include:
 
 - One-hot encoding
 - Chronological train-test splitting
-- Five-fold cross-validation
+- Shuffled five-fold cross-validation
 - GridSearchCV hyperparameter optimization
 - Model performance evaluation
 
@@ -180,17 +179,29 @@ These findings represent statistical associations within the dataset and should 
 | Accuracy | Approximately 98% |
 | ROC-AUC | 0.9975 |
 
-### Conditional ROAS Regression
+### Conditional ROAS Regression — Updated Model Performance
 
-The following results are reported in the submitted academic capstone report.
+Five regression configurations were evaluated using positive-revenue campaign observations, with 6,183 training records from 2023–2024 and 3,002 testing records from 2025.
 
-| Model | Holdout R² | MAE | RMSE |
+| Model | MAE | RMSE | R² |
 |---|---:|---:|---:|
-| Multiple Linear Regression | 0.3014 | 2.4120 | 5.2841 |
-| XGBoost | 0.5512 | 1.8320 | 4.2385 |
-| Random Forest | 0.5763 | 1.7499 | 4.1161 |
+| Linear Regression (Baseline) | 2.2493 | 4.5697 | 0.4778 |
+| Random Forest | 1.7499 | 4.1161 | 0.5763 |
+| XGBoost | 1.7476 | 4.1098 | 0.5776 |
+| Tuned Random Forest | 1.7381 | 4.0948 | 0.5807 |
+| **Tuned XGBoost** | **1.7304** | **4.0746** | **0.5848** |
 
-Random Forest was selected as the final regression model in the submitted report.
+The tuned XGBoost model achieved the strongest observed regression performance in the enhanced portfolio notebook.
+
+Compared with the Linear Regression baseline, tuned XGBoost achieved:
+
+- 23.07% reduction in Mean Absolute Error.
+- 10.83% reduction in Root Mean Square Error.
+- An improvement in R² from 0.4778 to 0.5848.
+
+The original academic report selected Random Forest as its preferred regression model. The updated portfolio notebook extends the original analysis through additional model comparison and tuned XGBoost explainability.
+
+These results represent conditional regression performance on observed positive-revenue campaigns, rather than end-to-end prediction across all campaigns.
 
 ### Validation Strategy
 
@@ -199,18 +210,18 @@ Random Forest was selected as the final regression model in the submitted report
 | Training | 2023–2024 | 20,086 |
 | Holdout Testing | 2025 | 9,914 |
 
-The chronological holdout strategy was designed to evaluate model generalization to a later campaign period.
+The chronological holdout strategy was designed to evaluate model generalization to a later campaign period. Both stages use 26 one-hot encoded predictors derived from platform, country, funnel stage, objective, and season. Revenue and other observed outcome variables are excluded from the predictor matrix. Hyperparameter tuning uses shuffled five-fold cross-validation within the training period. The 2025 holdout was also used to compare model configurations, so the best observed score is not an independent final estimate after model selection.
 
 ### Reproducibility Note
 
 The saved notebook contains regression results that differ from those presented in the submitted academic report.
 
-These differences are undergoing reconciliation. Reported academic results and saved notebook outputs should therefore be treated as separate recorded results until the analysis has been independently rerun and validated.
+The enhanced notebook was rerun locally by the author. The updated results above are distinct from the original academic report; independent replication and full reconciliation of historical differences remain outstanding.
 
 
 ## Analytical Visualizations
 
-The following visualizations are original outputs from the capstone project's Jupyter Notebook.
+The following visualizations include original capstone notebook outputs and subsequent portfolio enhancements.
 
 ### 1. Conversion Rate by Advertising Platform
 
@@ -273,17 +284,18 @@ Comparison of regression model performance based on saved notebook outputs.
 
 ![Model Comparison](visualizations/model-comparison-table.png)
 
-**Note:** Saved notebook results differ from the submitted academic report. Independent reproducibility validation and reconciliation are pending.
+**Note:** The updated numerical comparison in Model Evaluation reflects the latest locally rerun notebook. The saved comparison image is retained from the earlier analysis and may differ from the updated table.
 
 ## Explainable Artificial Intelligence (SHAP)
 
-### 8. SHAP Feature Importance
+
+### 8. SHAP Feature Importance — Original Random Forest
 
 Identification of influential features contributing to predicted ROAS.
 
 ![SHAP Feature Importance](visualizations/shap-feature-importance.png)
 
-### 9. SHAP Summary Plot
+### 9. SHAP Summary Plot — Original Random Forest
 
 Visualization of feature contributions and their relationship with model predictions.
 
@@ -291,6 +303,48 @@ Visualization of feature contributions and their relationship with model predict
 
 SHAP values explain model predictions and should not be interpreted as evidence of causal relationships.
 
+
+### Enhanced Model Explainability — Tuned XGBoost
+
+To extend the original Random Forest explainability analysis, SHAP TreeExplainer was applied to the tuned XGBoost model using the 2025 positive-revenue test dataset.
+
+#### SHAP Feature Importance
+
+![Tuned XGBoost SHAP Feature Importance](visualizations/shap-xgboost-feature-importance.png)
+
+#### SHAP Summary Plot
+
+![Tuned XGBoost SHAP Summary](visualizations/shap-xgboost-summary.png)
+
+#### Key Findings
+
+- Google Search remained the strongest contributor to predicted ROAS across both tree-based models.
+- Lead-generation objectives were generally associated with lower predicted ROAS.
+- Seasonal characteristics, particularly Summer and Spring, contributed to lower predictions.
+- Advertising platform and campaign objective demonstrated greater predictive importance than the displayed geographic features.
+- The consistency of major findings across Random Forest and XGBoost supports the interpretation of important predictive patterns within the dataset.
+
+SHAP values explain model predictions and should not be interpreted as evidence of causal relationships.
+
+
+## Prescriptive Analytics — Budget Reallocation Simulation
+
+A retrospective simulation using 2025 campaign observations reallocates 15% of spending from non-Google Search campaigns with Leads objectives or Summer seasonality toward Google Search campaigns with Sales objectives.
+
+| Metric | Result |
+|---|---:|
+| Total Advertising Budget | $4,207,208.68 |
+| Baseline Revenue | $4,541,159.41 |
+| Baseline ROAS | 1.0794x |
+| Reallocated Budget | $153,241.15 |
+| Simulated Revenue | $7,173,697.32 |
+| Simulated Net Revenue Uplift | $2,632,537.91 |
+| Simulated ROAS | 1.7051x |
+| Relative ROAS Improvement | 57.97% |
+
+The reallocation represents approximately 3.64% of total advertising expenditure. The overall budget remains unchanged.
+
+The simulation uses observed historical segment-level ROAS, not machine learning forecasts. The same 2025 observations inform segment selection and return estimates; therefore, this is a retrospective scenario, not an independent forecast. It assumes constant marginal returns and does not establish causal effects or guarantee financial gains.
 
 ## Business Recommendations
 
@@ -340,15 +394,15 @@ This project demonstrates how an integrated analytics framework can support:
 - Explainable machine learning
 - Evidence-based business strategy
 
-## Project Limitations
+## Methodological Limitations and Future Improvements
 
-- The dataset is synthetic and may not capture all complexities of real-world advertising markets.
-- Statistical associations do not establish causality.
-- Predictive performance may vary when applied to actual campaign data.
-- Budget reallocation simulations depend on their underlying assumptions.
-- Report and notebook model results require reconciliation.
-- Independent end-to-end reproducibility validation is pending.
-
+- The synthetic dataset may not fully represent real-world advertising environments.
+- Shuffled five-fold cross-validation was used for hyperparameter tuning despite the chronological holdout split.
+- One-hot encoding was performed before the temporal split.
+- Conditional regression was evaluated on observed positive-revenue campaigns rather than the complete two-stage prediction pipeline.
+- SHAP feature contributions do not establish causality.
+- Budget simulations assume constant segment-level returns and do not explicitly account for market saturation or diminishing returns.
+- Future improvements include training-only preprocessing, time-aware cross-validation, end-to-end pipeline evaluation, and validation using real-world advertising data.
 
 ## Getting Started
 
@@ -423,6 +477,9 @@ digital-marketing-performance-analytics/
 ├── visualizations/
 ├── Capstone_Project.ipynb
 ├── requirements.txt
+├── Capstone-Final-Report.pdf
+├── Capstone-Portfolio-Poster.png
+├── Capstone-Portfolio-Poster.pdf
 ├── .gitignore
 └── README.md
 ```
@@ -431,7 +488,7 @@ digital-marketing-performance-analytics/
 
 The notebook has been adapted to support local Excel and CSV datasets while preserving historical analytical outputs.
 
-Independent end-to-end execution, dependency compatibility testing, and reconciliation of model results remain pending.
+The author reports successful end-to-end execution in VS Code on macOS after resolving Python dependencies and the XGBoost OpenMP runtime requirement. Independent replication in a clean environment and full reconciliation with the original academic report remain pending.
 
 The original dataset is not redistributed in this repository.
 
