@@ -349,18 +349,84 @@ This project demonstrates how an integrated analytics framework can support:
 - Report and notebook model results require reconciliation.
 - Independent end-to-end reproducibility validation is pending.
 
-## Repository Status
 
-This repository is being prepared as a professional academic portfolio.
+## Getting Started
 
-Planned contents include:
+### 1. Clone the Repository
 
-- Jupyter Notebook
-- Analytical visualizations
-- Public-safe capstone report
-- Dataset documentation
-- Python dependency requirements
-- Reproduction instructions
+```bash
+git clone https://github.com/abetayonoah/digital-marketing-performance-analytics.git
+cd digital-marketing-performance-analytics
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python3 -m venv .venv
+```
+
+Activate on macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Activate on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Obtain the Dataset
+
+Download the original dataset from Kaggle:
+
+https://www.kaggle.com/datasets/alinaboulsi/digital-marketing-performance-dataset
+
+Place the downloaded dataset in the data directory as either:
+
+- data/digital_marketing_dataset_30k.xlsx
+- data/digital_marketing_dataset_30k.csv
+
+See the [Dataset Documentation](data/README.md) for additional information and the complete data dictionary.
+
+### 5. Launch Jupyter Notebook
+
+```bash
+jupyter notebook Capstone_Project.ipynb
+```
+
+Run the notebook cells sequentially.
+
+## Repository Structure
+
+```text
+digital-marketing-performance-analytics/
+├── data/
+│   └── README.md
+├── visualizations/
+├── Capstone_Project.ipynb
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## Reproducibility Status
+
+The notebook has been adapted to support local Excel and CSV datasets while preserving historical analytical outputs.
+
+Independent end-to-end execution, dependency compatibility testing, and reconciliation of model results remain pending.
+
+The original dataset is not redistributed in this repository.
+
+Access to the repository is currently restricted while portfolio preparation is underway.
+
 
 ## Acknowledgments
 
