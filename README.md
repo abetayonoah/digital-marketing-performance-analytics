@@ -437,6 +437,22 @@ The complete academic capstone report provides detailed documentation of the res
 Student identification numbers have been removed for privacy. The original academic findings have been preserved.
 
 
+## Capstone Research Poster
+
+The redesigned portfolio poster summarizes the research objectives,
+statistical findings, predictive analytics, SHAP explainability,
+budget reallocation scenarios, and strategic business recommendations.
+
+![Capstone Research Poster](Capstone-Portfolio-Poster.png)
+
+[View High-Resolution Research Poster (PDF)](Capstone-Portfolio-Poster.pdf)
+
+The poster is a portfolio adaptation of the original academic
+presentation. It distinguishes submitted report results from saved
+notebook outputs and identifies simulated financial outcomes.
+
+
+
 ## Acknowledgments
 
 University of Niagara Falls Canada
